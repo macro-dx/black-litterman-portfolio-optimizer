@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black-Litterman &amp; Risk-Parity Optimizer | Fernando Nuno, CFA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../../index.html" class="brand-link">Fernando Nuno, CFA</a>
+        <span class="header-sep" aria-hidden="true">|</span>
+        <nav class="suite-nav" aria-label="App Builds suite">
+          <a href="../sec-redline-agent/index.html" class="suite-tab">SEC Redline Agent</a>
+          <a href="../earnings-signal-engine/index.html" class="suite-tab">Earnings Signal</a>
+          <a href="../ic-memo-agent/index.html" class="suite-tab">IC Memo Agent</a>
+          <a href="#" class="suite-tab active" aria-current="page">Black-Litterman</a>
+          <span class="suite-tab disabled">Factor Attribution</span>
+          <span class="suite-tab disabled">Portfolio Co-Pilot</span>
+        </nav>
+      </div>
+      <div class="header-right">
+        <a href="../../index.html#app-builds" class="nav-link">&larr; Portfolio</a>
+        <a href="https://github.com/macro-dx/black-litterman-portfolio-optimizer" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+
+    <!-- 1. Hero + Portfolio KPIs -->
+    <section class="hero-band">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow-row"><span class="pulse-dot"></span> Portfolio Management &amp; Allocation &middot; Build 04</div>
+          <h1 class="page-title">Black-Litterman &amp; Risk-Parity Optimizer</h1>
+          <p class="page-lead">
+            Multi-asset portfolio construction workbench blending market equilibrium returns with explicit PM or AI-derived views, confidence weights, long-only constraints, and Equal Risk Contribution (Risk Parity) optimization.
+          </p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <span class="kpi-k">Expected Return</span>
+            <span id="k-ret" class="kpi-v mono">8.42%</span>
+            <span id="k-ret-d" class="kpi-d mono">vs. Market Eq.</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-k">Portfolio Volatility</span>
+            <span id="k-vol" class="kpi-v mono">9.85%</span>
+            <span class="kpi-d mono">Annualized &sigma;</span>
+          </div>
+          <div class="kpi-card">
+            <span id="k-rf-lbl" class="kpi-k">Sharpe Ratio (rf 4.99%)</span>
+            <span id="k-sharpe" class="kpi-v mono">0.35</span>
+            <span id="k-rf-date" class="kpi-d mono">Live FRED 10Y UST</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-k">One-Way Turnover</span>
+            <span id="k-turn" class="kpi-v mono">14.2%</span>
+            <span class="kpi-d mono">vs. Market Eq.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Solver Mode Bar -->
+    <section class="control-bar">
+      <div class="mode-pills" role="radiogroup" aria-label="Allocation solver">
+        <button type="button" class="mode-btn active" data-mode="bl">Black-Litterman Posterior</button>
+        <button type="button" class="mode-btn" data-mode="rp">Equal Risk Contribution (RP)</button>
+        <button type="button" class="mode-btn" data-mode="eq">Market Equilibrium</button>
+      </div>
+      <span class="tag tag-green mono">Weights Sum: 100.0% &middot; Long-Only Verified</span>
+    </section>
+
+    <!-- 3. Split Workbench: Weights & Risk Contribution (Left) + Interactive PM Views (Right) -->
+    <section class="workbench-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Optimal Allocation vs. Risk Contribution (%)</h2>
+            <p class="card-sub">Dark bar = Capital Weight (%) &middot; Cobalt bar = Marginal Risk Contribution (% of total variance)</p>
+          </div>
+          <span id="active-solver-tag" class="tag tag-blue mono">Black-Litterman Posterior</span>
+        </div>
+
+        <div id="alloc-bars" class="pad-body"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">PM / AI Return Views &amp; Confidence</h2>
+            <p class="card-sub">Adjust view magnitude &amp; confidence (&Omega;) to tilt Black-Litterman weights live</p>
+          </div>
+          <button type="button" id="reset-views" class="btn-outline mono">Reset</button>
+        </div>
+
+        <div class="pad-body">
+          <div class="view-box">
+            <div class="view-head">
+              <span>View 1: US Equities (SPY) &gt; Int'l (EFA)</span>
+              <span id="v1-val" class="mono cobalt">+2.5%</span>
+            </div>
+            <input type="range" id="sl-v1" min="-2" max="5" step="0.5" value="2.5" />
+          </div>
+
+          <div class="view-box">
+            <div class="view-head">
+              <span>View 2: Long Treasuries (TLT) Excess</span>
+              <span id="v2-val" class="mono cobalt">+1.5%</span>
+            </div>
+            <input type="range" id="sl-v2" min="-2" max="4" step="0.5" value="1.5" />
+          </div>
+
+          <div class="view-box">
+            <div class="view-head">
+              <span>View 3: Real Assets (GLD + DBC) Hedge</span>
+              <span id="v3-val" class="mono cobalt">+2.0%</span>
+            </div>
+            <input type="range" id="sl-v3" min="-1" max="4" step="0.5" value="2.0" />
+          </div>
+
+          <div class="view-box">
+            <div class="view-head">
+              <span>Overall View Confidence (&Omega; inverse)</span>
+              <span id="vc-val" class="mono cobalt">65%</span>
+            </div>
+            <input type="range" id="sl-conf" min="0" max="95" step="5" value="65" />
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. Efficient Frontier + Lower Table Workbench -->
+    <section class="card">
+      <div class="wb-tabs" role="tablist">
+        <button type="button" role="tab" class="wb-tab active" data-wb="frontier" aria-selected="true">Efficient Frontier &amp; Posterior Returns</button>
+        <button type="button" role="tab" class="wb-tab" data-wb="evals" aria-selected="false">8-Case Convex Optimization Evals</button>
+      </div>
+
+      <div id="wb-frontier" class="wb-panel active">
+        <div class="frontier-grid">
+          <div>
+            <h3 class="wb-title">Efficient Frontier (Return vs. Volatility)</h3>
+            <p class="card-sub" style="margin-bottom:10px;">Plots Black-Litterman (cobalt), Risk Parity (emerald), and Equilibrium (slate) along the posterior frontier.</p>
+            <div id="frontier-svg-wrap" class="chart-wrap"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th class="num">Vol</th>
+                  <th class="num">Eq. Ret</th>
+                  <th class="num">BL Ret</th>
+                  <th class="num">BL Wt</th>
+                  <th class="num">RP Wt</th>
+                </tr>
+              </thead>
+              <tbody id="returns-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="wb-evals" class="wb-panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Eval ID</th>
+                <th>Mathematical Invariant</th>
+                <th>Status</th>
+                <th>Verification Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="evals-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Source: Deterministic SciPy SLSQP Black-Litterman &amp; ERC Solvers · FRED 10Y Treasury (DGS10)</span>
+      <span class="mono">Public ETF benchmarks only · Zero LLM arithmetic</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

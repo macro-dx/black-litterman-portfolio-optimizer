@@ -1,0 +1,320 @@
+{
+  "rf_rate_pct": 4.99,
+  "rf_date": "2026-12-17",
+  "views": {
+    "v1_spy_over_efa_pct": 2.5,
+    "v2_tlt_abs_pct": 1.5,
+    "v3_real_assets_pct": 2.0,
+    "confidence": 0.65,
+    "max_weight": 0.45
+  },
+  "assets": [
+    {
+      "ticker": "SPY",
+      "name": "US Large-Cap Equities",
+      "asset_class": "Equity",
+      "eq_weight": 0.34,
+      "vol": 0.165,
+      "eq_return_pct": 8.9,
+      "post_return_pct": 9.56,
+      "vol_pct": 16.5
+    },
+    {
+      "ticker": "EFA",
+      "name": "Developed Int'l Equities",
+      "asset_class": "Equity",
+      "eq_weight": 0.16,
+      "vol": 0.178,
+      "eq_return_pct": 9.1,
+      "post_return_pct": 8.05,
+      "vol_pct": 17.8
+    },
+    {
+      "ticker": "AGG",
+      "name": "US Core Aggregate Bonds",
+      "asset_class": "Fixed Income",
+      "eq_weight": 0.2,
+      "vol": 0.058,
+      "eq_return_pct": 5.72,
+      "post_return_pct": 5.85,
+      "vol_pct": 5.8
+    },
+    {
+      "ticker": "TLT",
+      "name": "20Y+ US Treasuries",
+      "asset_class": "Fixed Income",
+      "eq_weight": 0.08,
+      "vol": 0.142,
+      "eq_return_pct": 5.73,
+      "post_return_pct": 6.17,
+      "vol_pct": 14.2
+    },
+    {
+      "ticker": "LQD",
+      "name": "IG Corporate Credit",
+      "asset_class": "Credit",
+      "eq_weight": 0.12,
+      "vol": 0.086,
+      "eq_return_pct": 6.59,
+      "post_return_pct": 6.73,
+      "vol_pct": 8.6
+    },
+    {
+      "ticker": "GLD",
+      "name": "Physical Gold",
+      "asset_class": "Real Asset",
+      "eq_weight": 0.05,
+      "vol": 0.135,
+      "eq_return_pct": 6.02,
+      "post_return_pct": 6.37,
+      "vol_pct": 13.5
+    },
+    {
+      "ticker": "DBC",
+      "name": "Broad Commodities",
+      "asset_class": "Real Asset",
+      "eq_weight": 0.05,
+      "vol": 0.16,
+      "eq_return_pct": 6.75,
+      "post_return_pct": 6.88,
+      "vol_pct": 16.0
+    }
+  ],
+  "portfolios": {
+    "bl": {
+      "weights_pct": [
+        45.0,
+        2.0,
+        2.0,
+        18.84,
+        15.13,
+        9.3,
+        7.73
+      ],
+      "risk_contrib_pct": [
+        68.19,
+        2.96,
+        0.63,
+        8.07,
+        9.9,
+        4.73,
+        5.52
+      ],
+      "expected_return_pct": 7.89,
+      "volatility_pct": 9.7,
+      "sharpe_ratio": 0.3,
+      "turnover_pct": 32.0
+    },
+    "rp": {
+      "weights_pct": [
+        10.31,
+        8.77,
+        25.31,
+        14.47,
+        15.15,
+        13.06,
+        12.92
+      ],
+      "risk_contrib_pct": [
+        14.29,
+        14.29,
+        14.29,
+        14.29,
+        14.29,
+        14.29,
+        14.29
+      ],
+      "expected_return_pct": 6.65,
+      "volatility_pct": 7.38,
+      "sharpe_ratio": 0.22,
+      "turnover_pct": 30.92
+    },
+    "eq": {
+      "weights_pct": [
+        34.0,
+        16.0,
+        20.0,
+        8.0,
+        12.0,
+        5.0,
+        5.0
+      ],
+      "risk_contrib_pct": [
+        52.69,
+        26.07,
+        5.77,
+        2.35,
+        7.6,
+        2.04,
+        3.49
+      ],
+      "expected_return_pct": 7.51,
+      "volatility_pct": 9.75,
+      "sharpe_ratio": 0.26,
+      "turnover_pct": 0.0
+    }
+  },
+  "frontier": [
+    {
+      "vol_pct": 6.88,
+      "ret_pct": 6.05
+    },
+    {
+      "vol_pct": 5.89,
+      "ret_pct": 6.35
+    },
+    {
+      "vol_pct": 6.17,
+      "ret_pct": 6.65
+    },
+    {
+      "vol_pct": 6.76,
+      "ret_pct": 6.96
+    },
+    {
+      "vol_pct": 7.61,
+      "ret_pct": 7.26
+    },
+    {
+      "vol_pct": 8.51,
+      "ret_pct": 7.56
+    },
+    {
+      "vol_pct": 9.46,
+      "ret_pct": 7.86
+    },
+    {
+      "vol_pct": 10.44,
+      "ret_pct": 8.16
+    },
+    {
+      "vol_pct": 12.04,
+      "ret_pct": 8.46
+    },
+    {
+      "vol_pct": 14.54,
+      "ret_pct": 8.76
+    }
+  ],
+  "corr_matrix": [
+    [
+      1.0,
+      0.84,
+      0.18,
+      -0.1,
+      0.48,
+      0.08,
+      0.36
+    ],
+    [
+      0.84,
+      1.0,
+      0.22,
+      -0.06,
+      0.5,
+      0.16,
+      0.42
+    ],
+    [
+      0.18,
+      0.22,
+      1.0,
+      0.82,
+      0.8,
+      0.32,
+      -0.05
+    ],
+    [
+      -0.1,
+      -0.06,
+      0.82,
+      1.0,
+      0.58,
+      0.28,
+      -0.22
+    ],
+    [
+      0.48,
+      0.5,
+      0.8,
+      0.58,
+      1.0,
+      0.24,
+      0.14
+    ],
+    [
+      0.08,
+      0.16,
+      0.32,
+      0.28,
+      0.24,
+      1.0,
+      0.44
+    ],
+    [
+      0.36,
+      0.42,
+      -0.05,
+      -0.22,
+      0.14,
+      0.44,
+      1.0
+    ]
+  ],
+  "evals": {
+    "total": 8,
+    "passed": 8,
+    "pass_rate_pct": 100.0,
+    "results": [
+      {
+        "id": "OPT-SUM-BL",
+        "check": "weights_sum_to_100",
+        "passed": true,
+        "detail": "sum=100.00%"
+      },
+      {
+        "id": "OPT-LONG-BL",
+        "check": "long_only_non_negative",
+        "passed": true,
+        "detail": "min_weight=2.00%"
+      },
+      {
+        "id": "OPT-SUM-RP",
+        "check": "weights_sum_to_100",
+        "passed": true,
+        "detail": "sum=99.99%"
+      },
+      {
+        "id": "OPT-LONG-RP",
+        "check": "long_only_non_negative",
+        "passed": true,
+        "detail": "min_weight=8.77%"
+      },
+      {
+        "id": "OPT-SUM-EQ",
+        "check": "weights_sum_to_100",
+        "passed": true,
+        "detail": "sum=100.00%"
+      },
+      {
+        "id": "OPT-LONG-EQ",
+        "check": "long_only_non_negative",
+        "passed": true,
+        "detail": "min_weight=5.00%"
+      },
+      {
+        "id": "OPT-RP-ERC",
+        "check": "risk_parity_equal_contribution",
+        "passed": true,
+        "detail": "max-min RC spread=0.00%"
+      },
+      {
+        "id": "OPT-BL-CONV",
+        "check": "bl_zero_conf_matches_equilibrium",
+        "passed": true,
+        "detail": "max weight diff=0.00%"
+      }
+    ]
+  },
+  "generated_at_utc": "2026-12-20T06:20:35Z"
+}
